@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+@theme {
+  --color-wood-50: #fbf7f3;
+  --color-wood-100: #f5efe6;
+  --color-wood-200: #eadbc8;
+  --color-wood-300: #dec7a9;
+  --color-wood-400: #d0a77f;
+  --color-wood-500: #c58a5b;
+  --color-wood-600: #b97047;
+  --color-wood-700: #9a583c;
+  --color-wood-800: #7f4836;
+  --color-wood-900: #673c2f;
+  --font-sans: "Cairo", "Inter", system-ui, sans-serif;
+}
+
+body {
+  font-family: var(--font-sans);
+}
+/* Custom scrollbar for chat */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Swiper Customizations */
+.swiper-pagination-bullet-active {
+  background-color: #7f4836 !important;
+}
+.swiper-slide {
+  height: auto; /* Fix for flexbox height issues in some browsers */
+}
