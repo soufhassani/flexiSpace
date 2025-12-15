@@ -1,51 +1,22 @@
-import React, { useState } from "react";
-import {
-  ShoppingBag,
-  Star,
-  ArrowRight,
-  Check,
-  Menu,
-  X,
-  Facebook,
-  Twitter,
-  Instagram,
-  Truck,
-  ShieldCheck,
-  RotateCcw,
-  Package,
-} from "lucide-react";
-import { FEATURES, SPECS } from "./constants";
-import Gallery from "./components/Gallery";
+import React from "react";
+import { useOutletContext } from "react-router-dom";
 import TestimonialSlider from "./components/TestimonialSlider";
-import OrderDrawer from "./components/OrderDrawer";
 import AssuranceSection from "./components/AssuranceSection";
 import DeliverySection from "./components/DeliverySection";
 import FAQSection from "./components/FAQSection";
-import Footer from "./components/Footer";
 import HowItWorks from "./components/HowItWorks";
 import FeaturesSection from "./components/FeaturesSection";
 import Hero from "./components/Hero";
-import Header from "./components/Header";
 import SpecsSection from "./components/SpecsSection";
 import StickyOrderNowBtn from "./components/StickyOrderNowBtn";
+import Gallery from "./components/Gallery";
+import { LayoutContext } from "./components/Layout";
 
-function App() {
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [isDrawerOpen, setIsDrawerOpen] = useState(false);
-
-  const handlePurchase = () => {
-    setIsDrawerOpen(true);
-    setIsMobileMenuOpen(false);
-  };
+const App: React.FC = () => {
+  const { handlePurchase, isDrawerOpen } = useOutletContext<LayoutContext>();
 
   return (
     <div className="min-h-screen bg-white text-gray-900 selection:bg-wood-200 selection:text-wood-900">
-      {/* Navigation */}
-      <Header
-        onToggleMobileMenu={() => setIsMobileMenuOpen((prev) => !prev)}
-        onPurchase={handlePurchase}
-        isMobileMenuOpen={isMobileMenuOpen}
-      />
       {/* Hero Section */}
       <Hero onPurchase={handlePurchase} />
 
@@ -76,16 +47,8 @@ function App() {
 
       {/* Sticky CTA */}
       {!isDrawerOpen && <StickyOrderNowBtn onPurchase={handlePurchase} />}
-      {/* Footer */}
-      <Footer />
-
-      {/* Order Form Drawer */}
-      <OrderDrawer
-        isOpen={isDrawerOpen}
-        onClose={() => setIsDrawerOpen(false)}
-      />
     </div>
   );
-}
+};
 
 export default App;

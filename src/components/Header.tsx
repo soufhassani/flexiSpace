@@ -1,6 +1,7 @@
 import React from "react";
 import { Menu, X, ShoppingBag } from "lucide-react";
 import { formatPrice, PRICE_MAD } from "../constants";
+import { Link } from "react-router-dom";
 
 interface HeaderProps {
   isMobileMenuOpen: boolean;
@@ -18,9 +19,11 @@ const Header: React.FC<HeaderProps> = ({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between h-16 items-center">
           <div className="shrink-0 flex items-center">
-            <span className="text-2xl font-bold tracking-tighter text-wood-800">
-              Flexi<span className="text-wood-500">Space</span>
-            </span>
+            <Link to="/">
+              <span className="text-2xl font-bold tracking-tighter text-wood-800">
+                Flexi<span className="text-wood-500">Space</span>
+              </span>
+            </Link>
           </div>
 
           {/* Desktop Nav */}

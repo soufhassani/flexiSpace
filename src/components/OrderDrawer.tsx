@@ -242,24 +242,30 @@ const OrderDrawer: React.FC<OrderDrawerProps> = ({ isOpen, onClose }) => {
                     <label className="text-sm font-medium text-gray-700">
                       اختر اللون
                     </label>
-                    <div className="grid grid-cols-2 gap-3">
+                    <div className="flex gap-3">
                       {[
                         {
                           value: "white",
-                          label: "أبيض مطفي",
+                          label: "أبيض",
                           swatch: "bg-white border-gray-200",
                         },
                         {
                           value: "brown",
                           label: "بني دافئ",
-                          swatch: "bg-wood-700 border-wood-700",
+                          swatch: "bg-[#673c2f] border-wood-700",
+                        },
+                        {
+                          value: "wood",
+                          label: "بني خشبي",
+                          swatch: "border-amber-900 bg-[#b97047]",
+                          // customColor: "#9a6c4a",
                         },
                       ].map((option) => {
                         const isActive = selectedColor === option.value;
                         return (
                           <label
                             key={option.value}
-                            className={`flex items-center gap-3 border rounded-lg p-3 cursor-pointer transition-all ${
+                            className={`flex-1 flex items-center gap-3 border rounded-lg p-3 cursor-pointer transition-all ${
                               isActive
                                 ? "border-wood-600 ring-2 ring-wood-200"
                                 : "border-gray-200 hover:border-wood-200"
@@ -273,15 +279,17 @@ const OrderDrawer: React.FC<OrderDrawerProps> = ({ isOpen, onClose }) => {
                               })}
                               className="sr-only"
                             />
-                            <span
-                              className={`w-8 h-8 rounded-full border ${option.swatch} shadow-inner`}
-                              aria-hidden
-                            />
-                            <span className="text-sm font-medium text-gray-800">
-                              {option.label}
-                            </span>
+                            <div className="flex flex-col items-start gap-3 flex-1">
+                              <span
+                                className={`w-5 h-5 rounded-full border ${option.swatch} shadow-inner md:w-8 md:h-8`}
+                                aria-hidden
+                              />
+                              <span className="text-xs font-medium text-gray-800">
+                                {option.label}
+                              </span>
+                            </div>
                             {isActive && (
-                              <div className="flex justify-end flex-1">
+                              <div className="flex justify-end  ">
                                 <CheckCircle
                                   size={18}
                                   className="text-wood-700"

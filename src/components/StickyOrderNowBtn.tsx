@@ -16,10 +16,12 @@ const StickyOrderNowBtn = ({ onPurchase }: SpecsSectionProps) => {
           <div>
             <div className="text-sm text-gray-500">مكتب فليكسي سبيس</div>
             <div className="flex gap-2 text-xl font-bold text-gray-900">
-              <span className="text-sm text-gray-400 line-through">
+              <span className="text-xs text-gray-400 line-through md:text-sm">
                 {formatPrice(PRICE_OLD_MAD)}
               </span>
-              <span>{formatPrice(PRICE_MAD)}</span>
+              <span className="text-base md:text-xl">
+                {formatPrice(PRICE_MAD)}
+              </span>
             </div>
           </div>
         </div>

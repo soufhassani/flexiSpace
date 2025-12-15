@@ -1,21 +1,27 @@
-import React, { useRef, useState } from "react";
-import { PRODUCT_IMAGES } from "../constants";
+import React, { useEffect, useRef, useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { FreeMode, Navigation, Thumbs, EffectFade } from "swiper/modules";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import GalleryModal from "./GalleryModal";
+import { useGalleryStore } from "../store/galleryStore";
 
 // Since we cannot import CSS in this environment, it is loaded in index.html
 
+const navButtonClasses =
+  "pointer-events-auto cursor-pointer inline-flex items-center justify-center w-10 h-10 md:w-12 md:h-12 rounded-full bg-black/75 text-white shadow-lg ring-1 ring-white/20 backdrop-blur hover:bg-black/85 transition-all";
+
 const Gallery: React.FC = () => {
   const [thumbsSwiper, setThumbsSwiper] = useState<any>(null);
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [mainSwiper, setMainSwiper] = useState<any>(null);
   const [zoomOrigin, setZoomOrigin] = useState({ x: 50, y: 50 });
   const [isHovering, setIsHovering] = useState(false);
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [modalIndex, setModalIndex] = useState(0);
   const prevRef = useRef<HTMLButtonElement | null>(null);
   const nextRef = useRef<HTMLButtonElement | null>(null);
+  const images = useGalleryStore((state) => state.images);
+  const activeIndex = useGalleryStore((state) => state.activeIndex);
+  const isModalOpen = useGalleryStore((state) => state.isModalOpen);
+  const setActiveIndex = useGalleryStore((state) => state.setActiveIndex);
+  const openModal = useGalleryStore((state) => state.openModal);
 
   const handleMouseMove = (event: React.MouseEvent<HTMLDivElement>) => {
     const rect = event.currentTarget.getBoundingClientRect();
@@ -24,18 +30,21 @@ const Gallery: React.FC = () => {
     setZoomOrigin({ x, y });
   };
 
-  const openModal = () => {
-    setModalIndex(activeIndex);
-    setIsModalOpen(true);
-  };
-
-  const closeModal = () => setIsModalOpen(false);
+  useEffect(() => {
+    if (!mainSwiper) return;
+    if (mainSwiper.realIndex !== activeIndex) {
+      mainSwiper.slideToLoop(activeIndex);
+    }
+    if (thumbsSwiper && !thumbsSwiper.destroyed) {
+      thumbsSwiper.slideTo(activeIndex);
+    }
+  }, [activeIndex, mainSwiper]);
 
   return (
     <>
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 h-auto lg:h-[600px]">
         {/* Main Large Image Swiper */}
-        <div className="lg:col-span-9 h-[400px] lg:h-full relative overflow-hidden rounded-2xl group cursor-grab active:cursor-grabbing">
+        <div className="lg:col-span-9 h-[320px] sm:h-[380px] lg:h-full relative overflow-hidden rounded-2xl group cursor-grab active:cursor-grabbing">
           <Swiper
             spaceBetween={10}
             navigation={{
@@ -63,22 +72,23 @@ const Gallery: React.FC = () => {
                 swiper.navigation.init();
                 swiper.navigation.update();
               });
+              setMainSwiper(swiper);
             }}
             onSlideChange={(swiper) => setActiveIndex(swiper.realIndex)}
             className="h-full w-full"
           >
-            {PRODUCT_IMAGES.map((img, idx) => (
+            {images.map((img, idx) => (
               <SwiperSlide key={idx}>
                 <div
                   className="relative h-full w-full overflow-hidden cursor-zoom-in"
                   onMouseMove={handleMouseMove}
                   onMouseEnter={() => setIsHovering(true)}
                   onMouseLeave={() => setIsHovering(false)}
-                  onClick={openModal}
+                  onClick={() => openModal(activeIndex)}
                 >
                   <img
                     src={img}
-                    alt={`عرض فليكسي ديسك ${idx + 1}`}
+                    alt={`O1OñO U?U,USUŸO3US O_USO3UŸ ${idx + 1}`}
                     className="w-full h-full object-cover transition-transform duration-300 ease-out"
                     style={{
                       transformOrigin: `${zoomOrigin.x}% ${zoomOrigin.y}%`,
@@ -95,33 +105,37 @@ const Gallery: React.FC = () => {
           <div className="pointer-events-none absolute inset-0 flex items-center justify-between px-3 sm:px-5 z-10">
             <button
               ref={prevRef}
-              className="pointer-events-auto cursor-pointer inline-flex items-center justify-center w-12 h-12 rounded-full bg-black/60 text-white shadow-lg ring-1 ring-white/40 backdrop-blur hover:bg-black/75 hover:-translate-x-0.5 transition-all"
-              aria-label="الشريحة السابقة"
+              className={`${navButtonClasses} hover:-translate-x-0.5`}
+              aria-label="Previous slide"
             >
-              <ChevronLeft size={22} />
+              <ChevronRight size={22} />
             </button>
             <button
               ref={nextRef}
-              className="pointer-events-auto cursor-pointer inline-flex items-center justify-center w-12 h-12 rounded-full bg-black/60 text-white shadow-lg ring-1 ring-white/40 backdrop-blur hover:bg-black/75 hover:translate-x-0.5 transition-all"
-              aria-label="الشريحة التالية"
+              className={`${navButtonClasses} hover:translate-x-0.5`}
+              aria-label="Next slide"
             >
-              <ChevronRight size={22} />
+              <ChevronLeft size={22} />
             </button>
           </div>
         </div>
 
         {/* Thumbnails Swiper */}
-        <div className="lg:col-span-3 h-24 lg:h-full w-full">
+        <div className=" lg:col-span-3 h-24 lg:h-full w-full">
           <Swiper
             onSwiper={setThumbsSwiper}
-            spaceBetween={16}
-            slidesPerView={3}
+            spaceBetween={12}
+            slidesPerView={3.2}
             freeMode={true}
             watchSlidesProgress={true}
             modules={[FreeMode, Navigation, Thumbs]}
             direction="horizontal"
             className="h-full w-full thumbs-gallery"
             breakpoints={{
+              640: {
+                slidesPerView: 4,
+                spaceBetween: 12,
+              },
               1024: {
                 slidesPerView: 4,
                 direction: "vertical",
@@ -129,7 +143,7 @@ const Gallery: React.FC = () => {
               },
             }}
           >
-            {PRODUCT_IMAGES.map((img, idx) => (
+            {images.map((img, idx) => (
               <SwiperSlide
                 key={idx}
                 className="cursor-pointer rounded-xl overflow-hidden !h-auto"
@@ -143,7 +157,7 @@ const Gallery: React.FC = () => {
                 >
                   <img
                     src={img}
-                    alt={`مصغّر ${idx + 1}`}
+                    alt={`U.OæO§U ${idx + 1}`}
                     className="w-full h-full object-cover"
                   />
                 </div>
@@ -152,18 +166,6 @@ const Gallery: React.FC = () => {
           </Swiper>
         </div>
       </div>
-
-      {isModalOpen && (
-        <GalleryModal
-          images={PRODUCT_IMAGES}
-          initialIndex={modalIndex}
-          onClose={closeModal}
-          onSlideChange={(idx) => {
-            setModalIndex(idx);
-            setActiveIndex(idx);
-          }}
-        />
-      )}
     </>
   );
 };

@@ -52,13 +52,15 @@ const SpecsSection: React.FC<SpecsSectionProps> = ({ onPurchase }) => {
 
             {/* Price CTA */}
             <div className="mt-12 bg-wood-50 rounded-2xl p-8 border border-wood-100">
-              <div className="flex items-end gap-4 mb-2 justify-end">
-                <span className="text-4xl font-bold text-wood-800">
-                  {formatPrice(PRICE_MAD)}
-                </span>
-                <span className="text-xl text-gray-400 line-through mb-1.5">
-                  {formatPrice(PRICE_OLD_MAD)}
-                </span>
+              <div className="flex items-end gap-4 mb-2 justify-between items-start">
+                <div className="flex flex-col gap-1.5">
+                  <span className="text-xl text-gray-400 line-through">
+                    {formatPrice(PRICE_OLD_MAD)}
+                  </span>
+                  <span className="text-4xl font-bold text-wood-800">
+                    {formatPrice(PRICE_MAD)}
+                  </span>
+                </div>
                 <span className="mb-1.5 px-2 py-0.5 bg-red-100 text-red-700 text-xs font-bold uppercase rounded">
                   وفّر 25%
                 </span>
