@@ -2,8 +2,8 @@ import React, { useEffect, useRef, useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { FreeMode, Navigation, Thumbs, EffectFade } from "swiper/modules";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import GalleryModal from "./GalleryModal";
 import { useGalleryStore } from "../store/galleryStore";
+import { cn } from "../lib/utils";
 
 // Since we cannot import CSS in this environment, it is loaded in index.html
 
@@ -15,13 +15,22 @@ const Gallery: React.FC = () => {
   const [mainSwiper, setMainSwiper] = useState<any>(null);
   const [zoomOrigin, setZoomOrigin] = useState({ x: 50, y: 50 });
   const [isHovering, setIsHovering] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
   const prevRef = useRef<HTMLButtonElement | null>(null);
   const nextRef = useRef<HTMLButtonElement | null>(null);
   const images = useGalleryStore((state) => state.images);
   const activeIndex = useGalleryStore((state) => state.activeIndex);
-  const isModalOpen = useGalleryStore((state) => state.isModalOpen);
   const setActiveIndex = useGalleryStore((state) => state.setActiveIndex);
   const openModal = useGalleryStore((state) => state.openModal);
+
+  useEffect(() => {
+    const media = window.matchMedia("(max-width: 768px)");
+    const handler = (event: MediaQueryListEvent | MediaQueryList) =>
+      setIsMobile(event.matches);
+    handler(media);
+    media.addEventListener("change", handler as EventListener);
+    return () => media.removeEventListener("change", handler as EventListener);
+  }, []);
 
   const handleMouseMove = (event: React.MouseEvent<HTMLDivElement>) => {
     const rect = event.currentTarget.getBoundingClientRect();
@@ -36,9 +45,9 @@ const Gallery: React.FC = () => {
       mainSwiper.slideToLoop(activeIndex);
     }
     if (thumbsSwiper && !thumbsSwiper.destroyed) {
-      thumbsSwiper.slideTo(activeIndex);
+      thumbsSwiper.slideTo(activeIndex, isMobile ? 300 : 0);
     }
-  }, [activeIndex, mainSwiper]);
+  }, [activeIndex, mainSwiper, thumbsSwiper, isMobile]);
 
   return (
     <>
@@ -89,7 +98,12 @@ const Gallery: React.FC = () => {
                   <img
                     src={img}
                     alt={`O1OñO U?U,USUŸO3US O_USO3UŸ ${idx + 1}`}
-                    className="w-full h-full object-cover transition-transform duration-300 ease-out"
+                    className={cn(
+                      "w-full h-full transition-transform duration-300 ease-out",
+                      idx === images.length - 1
+                        ? "object-contain"
+                        : "object-cover"
+                    )}
                     style={{
                       transformOrigin: `${zoomOrigin.x}% ${zoomOrigin.y}%`,
                       transform: isHovering ? "scale(1.2)" : "scale(1)",
@@ -121,32 +135,48 @@ const Gallery: React.FC = () => {
         </div>
 
         {/* Thumbnails Swiper */}
-        <div className=" lg:col-span-3 h-24 lg:h-full w-full">
+        <div className=" lg:col-span-3 h-full lg:h-full w-full">
           <Swiper
             onSwiper={setThumbsSwiper}
-            spaceBetween={12}
-            slidesPerView={3.2}
-            freeMode={true}
+            spaceBetween={isMobile ? 10 : 12}
+            slidesPerView={isMobile ? 6 : 4}
+            freeMode={!isMobile}
+            centeredSlides={isMobile}
+            centeredSlidesBounds={isMobile}
             watchSlidesProgress={true}
             modules={[FreeMode, Navigation, Thumbs]}
             direction="horizontal"
             className="h-full w-full thumbs-gallery"
+            nested
+            touchStartPreventDefault={false}
+            touchReleaseOnEdges
+            style={{ touchAction: "pan-y" }}
             breakpoints={{
-              640: {
+              300: {
+                slidesPerView: 5,
+                spaceBetween: 12,
+              },
+              768: {
                 slidesPerView: 4,
                 spaceBetween: 12,
+                centeredSlides: false,
+                centeredSlidesBounds: false,
+                freeMode: true,
               },
               1024: {
                 slidesPerView: 4,
                 direction: "vertical",
                 spaceBetween: 16,
+                centeredSlides: false,
+                centeredSlidesBounds: false,
+                freeMode: true,
               },
             }}
           >
             {images.map((img, idx) => (
               <SwiperSlide
                 key={idx}
-                className="cursor-pointer rounded-xl overflow-hidden !h-auto"
+                className="cursor-pointer rounded-xl overflow-hidden !h-16 flex-1"
               >
                 <div
                   className={`w-full h-full rounded-xl overflow-hidden border-2 transition-all ${

@@ -8,9 +8,11 @@ const Footer: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
           <div className="col-span-1 md:col-span-2">
-            <span className="text-2xl font-bold tracking-tighter text-white mb-6 block">
-              Flexi<span className="text-wood-400">Space</span>
-            </span>
+            <Link to="/">
+              <span className="text-2xl font-bold tracking-tighter text-white mb-6 block">
+                Flexi<span className="text-wood-400">Space</span>
+              </span>
+            </Link>
             <p className="text-gray-400 max-w-sm">
               نصمم حلول أثاث مبتكرة تعظّم مساحة منزلك دون التنازل عن الأناقة أو
               الجودة.
@@ -43,30 +45,21 @@ const Footer: React.FC = () => {
                   سياسة الاسترجاع
                 </Link>
               </li>
-              <li>
-                <a href="#" className="hover:text-white transition-colors">
-                  دليل التركيب
-                </a>
-              </li>
             </ul>
           </div>
           <div>
             <h4 className="font-semibold mb-4 text-wood-400">تواصل</h4>
             <div className="flex space-x-4">
               <a
-                href="#"
+                target="_blank"
+                href="https://web.facebook.com/profile.php?id=61585227620881"
                 className="text-gray-400 hover:text-white transition-colors"
               >
                 <Facebook size={20} />
               </a>
               <a
-                href="#"
-                className="text-gray-400 hover:text-white transition-colors"
-              >
-                <Twitter size={20} />
-              </a>
-              <a
-                href="#"
+                target="_blank"
+                href="https://www.instagram.com/flexispace_deco/"
                 className="text-gray-400 hover:text-white transition-colors"
               >
                 <Instagram size={20} />

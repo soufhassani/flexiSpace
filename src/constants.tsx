@@ -5,12 +5,14 @@ import defaultImage from "./assets/images/flexispace-beige.jpg";
 import flexspaceBrown from "./assets/images/flexispace-brown.jpg";
 import flexspaceWhite from "./assets/images/flexispace-white.jpg";
 import flexspaceBeigeShort from "./assets/images/flexispace-beige-short.jpg";
+import flexspaceDimensions from "./assets/images/size.webp";
 
 export const PRODUCT_IMAGES = [
   defaultImage,
   flexspaceBrown,
   flexspaceWhite,
   flexspaceBeigeShort,
+  flexspaceDimensions,
 ];
 
 export const PRICE_MAD = 1050;

@@ -1,12 +1,17 @@
 import React from "react";
-import { Star, ArrowRight, Check } from "lucide-react";
+import { Star, ArrowLeft, Check } from "lucide-react";
 import Gallery from "./Gallery";
+import { useVideoModalStore } from "../store/videoModalStore";
+import VideoModal from "./VideoModal";
 
 interface HeroProps {
   onPurchase: () => void;
 }
 
 const Hero: React.FC<HeroProps> = ({ onPurchase }) => {
+  const isVideoModalOpen = useVideoModalStore((state) => state.isOpen);
+  const setVideoModalOpen = useVideoModalStore((state) => state.setOpen);
+
   return (
     <section className="relative pt-12 pb-20 lg:pt-20 lg:pb-32 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -32,9 +37,12 @@ const Hero: React.FC<HeroProps> = ({ onPurchase }) => {
                 className="cursor-pointer bg-wood-800 text-white px-8 py-4 rounded-xl text-lg font-semibold hover:bg-wood-900 transition-all shadow-lg hover:shadow-wood-900/20 flex items-center justify-center gap-2"
               >
                 اطلب الآن
-                <ArrowRight size={20} />
+                <ArrowLeft size={20} />
               </button>
-              <button className="bg-white text-gray-800 border border-gray-200 px-8 py-4 rounded-xl text-lg font-medium hover:bg-gray-50 transition-all flex items-center justify-center">
+              <button
+                onClick={() => setVideoModalOpen(true)}
+                className="bg-white text-gray-800 border border-gray-200 px-8 py-4 rounded-xl text-lg font-medium hover:bg-gray-50 transition-all flex items-center justify-center"
+              >
                 شاهد الفيديو
               </button>
             </div>

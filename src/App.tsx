@@ -11,6 +11,7 @@ import SpecsSection from "./components/SpecsSection";
 import StickyOrderNowBtn from "./components/StickyOrderNowBtn";
 import Gallery from "./components/Gallery";
 import { LayoutContext } from "./components/Layout";
+import VideoModal from "./components/VideoModal";
 
 const App: React.FC = () => {
   const { handlePurchase, isDrawerOpen } = useOutletContext<LayoutContext>();
@@ -47,6 +48,7 @@ const App: React.FC = () => {
 
       {/* Sticky CTA */}
       {!isDrawerOpen && <StickyOrderNowBtn onPurchase={handlePurchase} />}
+      <VideoModal />
     </div>
   );
 };

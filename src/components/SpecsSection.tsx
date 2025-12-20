@@ -1,6 +1,7 @@
 import React from "react";
 import { Check } from "lucide-react";
 import { SPECS, PRICE_MAD, PRICE_OLD_MAD, formatPrice } from "../constants";
+import deskImage from "../assets/images/at-home.webp";
 
 interface SpecsSectionProps {
   onPurchase: () => void;
@@ -10,15 +11,15 @@ const SpecsSection: React.FC<SpecsSectionProps> = ({ onPurchase }) => {
   return (
     <section id="specs" className="py-24 bg-white overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="lg:grid lg:grid-cols-2 gap-16 items-center">
+        <div className="lg:grid lg:grid-cols-2 gap-16 items-start">
           {/* Visual Context */}
-          <div className="relative h-[600px] hidden lg:block rounded-3xl overflow-hidden shadow-2xl">
+          <div className="relative h-full hidden lg:block rounded-3xl overflow-hidden shadow-2xl">
             <img
-              src="https://images.unsplash.com/photo-1595428774223-ef52624120d2?auto=format&fit=crop&q=80&w=1000"
+              src={deskImage}
               alt="مشهد المكتب"
               className="absolute inset-0 w-full h-full object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-12">
+            <div className="absolute inset-0 bg-linear-to-t from-black/60 to-transparent flex items-end p-12">
               <div className="text-white text-right">
                 <p className="text-2xl font-light italic">
                   "الحل المثالي لشقتي الصغيرة. يبدو كقطعة أثاث فاخرة عند

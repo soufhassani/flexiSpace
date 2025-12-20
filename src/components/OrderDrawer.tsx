@@ -16,18 +16,28 @@ interface OrderFormData {
   phone: string;
   city: string;
   address: string;
-  color: "white" | "brown";
+  color: "white" | "brown" | "wood";
 }
 
 const COLOR_LABELS: Record<OrderFormData["color"], string> = {
-  white: "أبيض",
-  brown: "بني",
+  white: "Blanc",
+  brown: "Brun",
+  wood: "Bois",
 };
 
-// Replace this with your deployed Google Apps Script Web App URL
-const GOOGLE_SCRIPT_URL = "YOUR_GOOGLE_SCRIPT_WEB_APP_URL_HERE";
-const TELEGRAM_BOT_TOKEN = "8372638996:AAFjxP8NXV0Ckwf4WbSsb482aEhCGhPloRw";
-const TELEGRAM_CHAT_ID = "6585354576";
+// const GOOGLE_SCRIPT_URL = import.meta.env.VITE_GOOGLE_SCRIPT_URL;
+const GOOGLE_SCRIPT_URL =
+  "https://script.google.com/macros/s/AKfycbx6y1L0GsnA_V903aTgjXo-Om54oiYTBjmmeClsfRG8vHh2w7MR-kGQFFBovVPCRBM8Yg/exec";
+const TELEGRAM_BOT_TOKEN = import.meta.env.VITE_TELEGRAM_BOT_TOKEN;
+const TELEGRAM_CHAT_ID = import.meta.env.VITE_TELEGRAM_CHAT_ID;
+
+const formatCreatedAt = () => {
+  const now = new Date();
+  const pad = (value: number) => String(value).padStart(2, "0");
+  return `${pad(now.getDate())}/${pad(now.getMonth() + 1)}/${now.getFullYear()} - ${pad(
+    now.getHours()
+  )}:${pad(now.getMinutes())}`;
+};
 
 const buildOrderSummary = (data: OrderFormData) =>
   [
@@ -37,7 +47,7 @@ const buildOrderSummary = (data: OrderFormData) =>
     `المدينة: ${data.city}`,
     `العنوان: ${data.address}`,
     `اللون: ${COLOR_LABELS[data.color] || data.color}`,
-    "الإجمالي: 299.00$",
+    "الإجمالي: 1050DH",
   ].join("\n");
 
 const sendTelegramNotification = async (data: OrderFormData) => {
@@ -50,14 +60,12 @@ const sendTelegramNotification = async (data: OrderFormData) => {
     return;
   }
 
-  // const url = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/getUpdates`;
-  const url = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
+  const URL = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
   try {
-    await axios.post(url, {
+    await axios.post(URL, {
       chat_id: TELEGRAM_CHAT_ID,
       text: buildOrderSummary(data),
     });
-    console.log("url:", url);
   } catch (error) {
     console.error("Telegram notification failed:", error);
   }
@@ -80,7 +88,6 @@ const OrderDrawer: React.FC<OrderDrawerProps> = ({ isOpen, onClose }) => {
 
   const selectedColor = watch("color");
 
-  // Prevent background scroll when drawer is open
   useEffect(() => {
     if (typeof document === "undefined") return;
 
@@ -100,27 +107,42 @@ const OrderDrawer: React.FC<OrderDrawerProps> = ({ isOpen, onClose }) => {
     setIsSubmitting(true);
     setSubmitError(null);
 
-    try {
-      // const response = await axios.post(GOOGLE_SCRIPT_URL, data, {
-      //   headers: { "Content-Type": "application/json" },
-      // });
+    const token = import.meta.env.VITE_GOOGLE_SCRIPT_TOKEN;
 
-      // if (response.status !== 200) {
-      //   throw new Error(`Unexpected status: ${response.status}`);
-      // }
+    try {
+      const payload = {
+        token,
+        prenom: data.firstName,
+        nom: data.lastName,
+        telephone: data.phone,
+        ville: data.city,
+        adresse: data.address,
+        couleur: data.color,
+        prix: PRICE_MAD,
+        source_url: window.location.href,
+        created_at: formatCreatedAt(),
+      };
+
+      const res = await axios.post(GOOGLE_SCRIPT_URL, JSON.stringify(payload), {
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        timeout: 15000,
+      });
+
+      if (res?.data?.ok !== true) {
+        throw new Error(res?.data?.error || "Google Sheet write failed");
+      }
 
       setIsSuccess(true);
-      sendTelegramNotification(data);
+      await sendTelegramNotification(data);
 
-      // Reset after delay
       setTimeout(() => {
         reset({ color: "white", city: "" });
         setIsSuccess(false);
         onClose();
       }, 3000);
     } catch (error: any) {
-      console.error("Submission error:", error);
       const message =
+        error?.response?.data?.error ||
         error?.response?.data?.message ||
         error?.message ||
         "حدث خطأ ما. يرجى المحاولة مرة أخرى.";

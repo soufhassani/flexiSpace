@@ -33,3 +33,13 @@ body {
 .swiper-slide {
   height: auto; /* Fix for flexbox height issues in some browsers */
 }
+.thumbs-gallery {
+  overflow-y: auto;
+}
+.thumbs-gallery .swiper-wrapper {
+  transform: none !important;
+  transition-property: none !important;
+}
+.thumbs-gallery .swiper-slide {
+  transform: none !important;
+}

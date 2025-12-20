@@ -3,6 +3,7 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { FreeMode, Navigation, Thumbs, EffectFade } from "swiper/modules";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
 import { useGalleryStore } from "../store/galleryStore";
+import { cn } from "../lib/utils";
 
 const navButtonClasses =
   "pointer-events-auto cursor-pointer inline-flex items-center justify-center w-10 h-10 md:w-12 md:h-12 rounded-full bg-black/75 text-white shadow-lg ring-1 ring-white/20 backdrop-blur hover:bg-black/85 transition-all";
@@ -99,20 +100,25 @@ const GalleryModal: React.FC = () => {
           {images.map((img, idx) => (
             <SwiperSlide key={idx}>
               <div
-                className="relative w-full aspect-[4/3] sm:aspect-[16/10] md:aspect-[16/9] max-h-[70vh] bg-black rounded-xl sm:rounded-2xl overflow-hidden cursor-zoom-in"
+                className={
+                  "relative w-full aspect-[4/3] sm:aspect-[16/10] md:aspect-[16/9] max-h-[70vh] bg-black rounded-xl sm:rounded-2xl overflow-hidden cursor-zoom-in"
+                }
                 onMouseMove={handleMouseMove}
                 onMouseEnter={() => setIsHovering(true)}
                 onMouseLeave={() => setIsHovering(false)}
               >
-                <img
-                  src={img}
-                  alt={`Gallery image ${idx + 1}`}
-                  className="w-full h-full object-cover transition-transform duration-300 ease-out"
-                  style={{
-                    transformOrigin: `${zoomOrigin.x}% ${zoomOrigin.y}%`,
-                    transform: isHovering ? "scale(1.15)" : "scale(1)",
-                  }}
-                />
+                  <img
+                    src={img}
+                    alt={`Gallery image ${idx + 1}`}
+                    className={cn(
+                      "w-full h-full transition-transform duration-300 ease-out",
+                      idx === images.length - 1 ? "object-contain" : "object-cover"
+                    )}
+                    style={{
+                      transformOrigin: `${zoomOrigin.x}% ${zoomOrigin.y}%`,
+                      transform: isHovering ? "scale(1.15)" : "scale(1)",
+                    }}
+                  />
               </div>
             </SwiperSlide>
           ))}
@@ -121,14 +127,14 @@ const GalleryModal: React.FC = () => {
         <div className="pointer-events-none absolute inset-0 flex items-center justify-between px-2 sm:px-3 z-10">
           <button
             ref={prevRef}
-            className={`${navButtonClasses} hover:-translate-x-0.5`}
+            className={cn(navButtonClasses, "hover:-translate-x-0.5")}
             aria-label="Previous slide"
           >
             <ChevronRight size={22} />
           </button>
           <button
             ref={nextRef}
-            className={`${navButtonClasses} hover:translate-x-0.5`}
+            className={cn(navButtonClasses, "hover:translate-x-0.5")}
             aria-label="Next slide"
           >
             <ChevronLeft size={22} />
@@ -154,11 +160,12 @@ const GalleryModal: React.FC = () => {
             {images.map((img, idx) => (
               <SwiperSlide key={idx} className="!w-20 sm:!w-24">
                 <div
-                  className={`h-16 sm:h-20 w-full overflow-hidden rounded-lg sm:rounded-xl border-2 transition-all ${
+                  className={cn(
+                    "h-16 sm:h-20 w-full overflow-hidden rounded-lg sm:rounded-xl border-2 transition-all",
                     activeIndex === idx
                       ? "border-wood-600 ring-2 ring-wood-200 ring-offset-2"
                       : "border-transparent opacity-70 hover:opacity-100"
-                  }`}
+                  )}
                 >
                   <img
                     src={img}
