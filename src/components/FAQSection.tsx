@@ -49,7 +49,7 @@ const FAQSection: React.FC<{ onPurchase: () => void }> = ({ onPurchase }) => {
         <div className="text-center mt-10">
           <button
             onClick={onPurchase}
-            className="inline-flex items-center justify-center px-7 py-3 rounded-lg bg-wood-800 text-white font-semibold hover:bg-wood-900 transition-all shadow-md"
+            className="inline-flex items-center justify-center px-7 py-3 rounded-lg bg-wood-800 text-white font-semibold hover:bg-wood-900 transition-all shadow-md cursor-pointer"
           >
             جاهز للطلب؟ افتح النموذج
           </button>

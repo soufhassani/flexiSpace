@@ -34,9 +34,9 @@ const TELEGRAM_CHAT_ID = import.meta.env.VITE_TELEGRAM_CHAT_ID;
 const formatCreatedAt = () => {
   const now = new Date();
   const pad = (value: number) => String(value).padStart(2, "0");
-  return `${pad(now.getDate())}/${pad(now.getMonth() + 1)}/${now.getFullYear()} - ${pad(
-    now.getHours()
-  )}:${pad(now.getMinutes())}`;
+  return `${pad(now.getDate())}/${pad(
+    now.getMonth() + 1
+  )}/${now.getFullYear()} - ${pad(now.getHours())}:${pad(now.getMinutes())}`;
 };
 
 const buildOrderSummary = (data: OrderFormData) =>
@@ -85,6 +85,7 @@ const OrderDrawer: React.FC<OrderDrawerProps> = ({ isOpen, onClose }) => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
+  const [hasTrackedCheckout, setHasTrackedCheckout] = useState(false);
 
   const selectedColor = watch("color");
 
@@ -102,6 +103,22 @@ const OrderDrawer: React.FC<OrderDrawerProps> = ({ isOpen, onClose }) => {
       document.body.style.overflow = previousOverflow || "";
     };
   }, [isOpen]);
+
+  useEffect(() => {
+    if (!isOpen) {
+      setHasTrackedCheckout(false);
+      return;
+    }
+
+    if (
+      !hasTrackedCheckout &&
+      typeof window !== "undefined" &&
+      typeof (window as any).fbq === "function"
+    ) {
+      (window as any).fbq("track", "InitiateCheckout");
+      setHasTrackedCheckout(true);
+    }
+  }, [hasTrackedCheckout, isOpen]);
 
   const onSubmit = async (data: OrderFormData) => {
     setIsSubmitting(true);
@@ -130,6 +147,13 @@ const OrderDrawer: React.FC<OrderDrawerProps> = ({ isOpen, onClose }) => {
 
       if (res?.data?.ok !== true) {
         throw new Error(res?.data?.error || "Google Sheet write failed");
+      }
+
+      if (
+        typeof window !== "undefined" &&
+        typeof (window as any).fbq === "function"
+      ) {
+        (window as any).fbq("track", "Lead");
       }
 
       setIsSuccess(true);
@@ -431,7 +455,7 @@ const OrderDrawer: React.FC<OrderDrawerProps> = ({ isOpen, onClose }) => {
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="w-full bg-wood-800 text-white py-4 rounded-xl font-bold hover:bg-wood-900 transition-all shadow-lg active:scale-[0.98] disabled:opacity-70 disabled:cursor-not-allowed flex justify-center items-center gap-2"
+                      className="w-full bg-wood-800 text-white py-4 rounded-xl font-bold hover:bg-wood-900 transition-all shadow-lg active:scale-[0.98] disabled:opacity-70 disabled:cursor-not-allowed flex justify-center items-center gap-2 cursor-pointer"
                     >
                       {isSubmitting ? (
                         <>

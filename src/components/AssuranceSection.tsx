@@ -55,7 +55,7 @@ const AssuranceSection: React.FC<{ onPurchase: () => void }> = ({
         <div className="mt-10 text-center">
           <button
             onClick={onPurchase}
-            className="inline-flex items-center justify-center px-8 py-4 rounded-xl bg-wood-800 text-white font-bold text-lg hover:bg-wood-900 transition-all shadow-lg active:scale-[0.98]"
+            className="inline-flex items-center justify-center px-8 py-4 rounded-xl bg-wood-800 text-white font-bold text-lg hover:bg-wood-900 transition-all shadow-lg active:scale-[0.98] cursor-pointer"
           >
             اطلب مكتبك الآن
           </button>

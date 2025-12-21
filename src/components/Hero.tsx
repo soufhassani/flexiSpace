@@ -41,7 +41,7 @@ const Hero: React.FC<HeroProps> = ({ onPurchase }) => {
               </button>
               <button
                 onClick={() => setVideoModalOpen(true)}
-                className="bg-white text-gray-800 border border-gray-200 px-8 py-4 rounded-xl text-lg font-medium hover:bg-gray-50 transition-all flex items-center justify-center"
+                className="bg-white text-gray-800 border border-gray-200 px-8 py-4 rounded-xl text-lg font-medium hover:bg-gray-50 transition-all flex items-center justify-center cursor-pointer"
               >
                 شاهد الفيديو
               </button>

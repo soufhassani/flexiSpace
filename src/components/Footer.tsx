@@ -1,5 +1,5 @@
 import React from "react";
-import { Facebook, Twitter, Instagram } from "lucide-react";
+import { FaFacebookF, FaInstagram, FaWhatsapp } from "react-icons/fa";
 import { Link } from "react-router-dom";
 
 const Footer: React.FC = () => {
@@ -55,14 +55,22 @@ const Footer: React.FC = () => {
                 href="https://web.facebook.com/profile.php?id=61585227620881"
                 className="text-gray-400 hover:text-white transition-colors"
               >
-                <Facebook size={20} />
+                <FaFacebookF size={20} />
               </a>
               <a
                 target="_blank"
                 href="https://www.instagram.com/flexispace_deco/"
                 className="text-gray-400 hover:text-white transition-colors"
               >
-                <Instagram size={20} />
+                <FaInstagram size={20} />
+              </a>
+              <a
+                target="_blank"
+                href="https://wa.me/212662800346"
+                className="text-gray-400 hover:text-white transition-colors"
+                aria-label="WhatsApp"
+              >
+                <FaWhatsapp size={20} />
               </a>
             </div>
           </div>

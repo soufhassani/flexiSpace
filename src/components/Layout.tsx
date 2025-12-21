@@ -4,6 +4,7 @@ import Header from "./Header";
 import Footer from "./Footer";
 import OrderDrawer from "./OrderDrawer";
 import GalleryModal from "./GalleryModal";
+import CookieConsentModal from "./CookieConsentModal";
 
 export type LayoutContext = {
   handlePurchase: () => void;
@@ -35,6 +36,7 @@ const Layout: React.FC = () => {
 
       <OrderDrawer isOpen={isDrawerOpen} onClose={() => setIsDrawerOpen(false)} />
       <GalleryModal />
+      <CookieConsentModal />
     </div>
   );
 };
